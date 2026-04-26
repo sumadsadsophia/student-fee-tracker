@@ -10,6 +10,6 @@ if (!$fee_id) {
 $stmt = $conn->prepare("DELETE FROM fees WHERE id = ?");
 $stmt->execute([$fee_id]);
 
-header("Location: ../treasurer_dashboard.php");
+header("Location: ../remove_fee.php?deleted=1");
 exit;
 ?>

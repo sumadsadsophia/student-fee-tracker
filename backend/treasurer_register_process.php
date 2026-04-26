@@ -3,16 +3,15 @@ include '../config/db.php';
 
 $username = $_POST['username'];
 $password = $_POST['password'];
-$confirm = $_POST['confirm_password'];
+$confirm_password = $_POST['confirm_password'];
 $course_id = $_POST['course_id'];
 
-// validation
-if ($password !== $confirm) {
+if ($password !== $confirm_password) {
     header("Location: ../treasurer_register.php?error=match");
     exit;
 }
 
-// check duplicate username
+/* CHECK EXISTING USER */
 $stmt = $conn->prepare("SELECT * FROM treasurers WHERE username = ?");
 $stmt->execute([$username]);
 
@@ -21,19 +20,18 @@ if ($stmt->rowCount() > 0) {
     exit;
 }
 
-// hash password
-$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+/* INSERT USER */
+$stmt = $conn->prepare("
+INSERT INTO treasurers (username, password, course_id)
+VALUES (?, ?, ?)
+");
 
-// insert with course_id
-$stmt = $conn->prepare("SELECT * FROM treasurers WHERE username = ?");
-$stmt->execute([$username]);
+$stmt->execute([
+    $username,
+    $password,
+    $course_id
+]);
 
-if ($stmt->rowCount() > 0) {
-    header("Location: ../treasurer_register.php?error=exists");
-    exit;
-}
- else {
-    header("Location: ../treasurer_register.php?error=failed");
-    exit;
-}
+header("Location: ../treasurer_register.php?success=1");
+exit;
 ?>

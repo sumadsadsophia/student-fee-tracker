@@ -15,7 +15,6 @@ body {
     font-family: Arial, sans-serif;
 }
 
-/* Modern Card */
 .login-card {
     width: 380px;
     padding: 35px;
@@ -25,40 +24,19 @@ body {
     text-align: center;
 }
 
-/* Title */
-.login-card h3 {
-    font-weight: 600;
-    margin-bottom: 20px;
-    color: #2c3e50;
-}
-
-/* Inputs */
 .form-control {
     border-radius: 10px;
     padding: 10px 12px;
     margin-bottom: 12px;
-    border: 1px solid #e0e0e0;
 }
 
-.form-control:focus {
-    box-shadow: none;
-    border-color: #74ebd5;
-}
-
-/* Buttons */
 .btn-login {
     background: #198754;
     color: white;
     border-radius: 10px;
     padding: 10px;
     width: 100%;
-    font-weight: 500;
     border: none;
-    transition: 0.3s;
-}
-
-.btn-login:hover {
-    background: #157347;
 }
 
 .btn-register {
@@ -68,30 +46,7 @@ body {
     border-radius: 10px;
     padding: 10px;
     width: 100%;
-    font-weight: 500;
     margin-top: 8px;
-    transition: 0.3s;
-}
-
-.btn-register:hover {
-    background: #0d6efd;
-    color: white;
-}
-
-.btn-back {
-    background: #f1f3f5;
-    color: #333;
-    border-radius: 10px;
-    padding: 10px;
-    width: 100%;
-    font-weight: 500;
-    margin-top: 8px;
-    border: none;
-    transition: 0.3s;
-}
-
-.btn-back:hover {
-    background: #e2e6ea;
 }
 </style>
 </head>
@@ -103,10 +58,8 @@ body {
     <h3>Treasurer Login</h3>
 
     <?php if (isset($_GET['error'])): ?>
-    <div class="alert alert-danger py-2">
-               No account found, Register first!
-    </div>
-<?php endif; ?>
+        <div class="alert alert-danger py-2">Invalid username or password!</div>
+    <?php endif; ?>
 
     <form method="POST" action="backend/treasurer_login_process.php">
 
@@ -120,10 +73,6 @@ body {
 
     <a href="treasurer_register.php" class="btn btn-register">
         Create Account
-    </a>
-
-    <a href="index.php" class="btn btn-back">
-        Back to Main Menu
     </a>
 
 </div>

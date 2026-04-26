@@ -36,11 +36,6 @@ h3 {
     padding: 10px;
 }
 
-.form-control:focus {
-    box-shadow: none;
-    border-color: #74ebd5;
-}
-
 .btn-register {
     background: #198754;
     color: white;
@@ -48,11 +43,6 @@ h3 {
     padding: 10px;
     width: 100%;
     border: none;
-    font-weight: 500;
-}
-
-.btn-register:hover {
-    background: #157347;
 }
 
 .btn-back {
@@ -73,6 +63,14 @@ h3 {
 
     <h3>Treasurer Register</h3>
 
+    <?php if (isset($_GET['error']) && $_GET['error'] == 'match'): ?>
+        <div class="alert alert-danger py-2">Password does not match!</div>
+    <?php elseif (isset($_GET['error']) && $_GET['error'] == 'exists'): ?>
+        <div class="alert alert-danger py-2">Username already exists!</div>
+    <?php elseif (isset($_GET['success'])): ?>
+        <div class="alert alert-success py-2">Account created successfully!</div>
+    <?php endif; ?>
+
     <form method="POST" action="backend/treasurer_register_process.php">
 
         <input type="text" name="username" class="form-control" placeholder="Username" required>
@@ -81,7 +79,6 @@ h3 {
 
         <input type="password" name="confirm_password" class="form-control" placeholder="Confirm Password" required>
 
-        <!-- COURSE SELECTION -->
         <select name="course_id" class="form-control" required>
             <option value="">Select Course</option>
             <?php
